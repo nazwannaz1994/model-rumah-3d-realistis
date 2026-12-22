@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Rumah teres Type B dan C</title>
+<meta name="claude:search" content="Interactive 3D model of a pair of mirrored single-storey terrace houses (rumah teres), Type B and Type C, built from a floor plan. Orbit outside, lift the roof off like a dollhouse, or walk room by room. Below it, a gallery of photorealistic renders and a table of plan dimensions. An architectural visualisation or house walkthrough.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3efe8,#1d211f);--ink:light-dark(#20261f,#efebe3);--soft:light-dark(#5d645b,#b3b5ab);--line:light-dark(#d5cec1,#3b423d);--teak:light-dark(#99491f,#e39a6b);--green:#2f3d37}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+#view{position:relative;height:min(88%,900px);min-height:460px;background:#8fb0cc;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#view canvas{display:block;width:100%;height:100%;cursor:grab;outline-offset:-3px}#view canvas:active{cursor:grabbing}
+#view h1{position:absolute;left:20px;top:16px;margin:0;font-size:clamp(24px,3.4vw,38px);line-height:1.05;font-weight:700;color:#fff;text-shadow:0 1px 12px #0008;pointer-events:none}
+.dock{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.row{display:flex;gap:4px;max-width:100%;overflow-x:auto;background:#1c2521e8;border-radius:12px;padding:4px;pointer-events:auto;scrollbar-width:none;position:relative}
+.row button{flex:none;min-height:44px;padding:0 15px;border:0;border-radius:9px;background:none;color:#f1ede4;font:600 15px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.row button:hover{background:#ffffff1c}.row button[aria-pressed=true]{background:#f1ede4;color:#1c2521}
+button:focus-visible,canvas:focus-visible{outline:3px solid #e39a6b;outline-offset:2px}
+#rooms{display:none}.in #rooms{display:flex}
+#hint{color:#fff;font-size:14px;text-shadow:0 1px 6px #000c;text-align:center}
+#pad{position:absolute;left:18px;bottom:150px;width:104px;height:104px;border-radius:50%;background:#1c252188;border:2px solid #ffffff66;display:none;touch-action:none}
+#pad i{position:absolute;left:29px;top:29px;width:42px;height:42px;border-radius:50%;background:#f1ede4dd;pointer-events:none}
+@media(pointer:coarse){.in #pad{display:block}}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:12px;justify-items:center;background:var(--green) center/cover url(img/depan.jpg);color:#fff;text-align:center;transition:opacity .6s}
+#load p{margin:0;padding:10px 18px;background:#1c2521e8;border-radius:10px;font-weight:600}#load progress{width:220px;accent-color:#e39a6b}
+main{max-width:1240px;margin:auto;padding:clamp(32px,5vw,64px) max(16px,4vw)}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 18px}
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+figure{margin:0;grid-column:span 2}figure.w{grid-column:span 3}
+figure button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:6px;overflow:hidden}figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+figcaption{padding:6px 2px 8px;color:var(--soft);font-size:15px}
+.spec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin-top:clamp(36px,5vw,64px);align-items:start}
+.spec img{width:100%;border-radius:6px;display:block}
+table{border-collapse:collapse;width:100%}td,th{padding:9px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:500}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.note{color:var(--soft);max-width:66ch}.note li{margin:6px 0}footer{margin-top:40px;font-size:14px;color:var(--soft)}a{color:var(--teak)}
+dialog{border:0;padding:0;background:#111;max-width:96vw;max-height:94vh}dialog::backdrop{background:#000d}dialog img{display:block;max-width:96vw;max-height:88vh;object-fit:contain}
+dialog button{position:absolute;right:10px;top:10px;min-width:44px;min-height:44px;padding:0 16px;border:0;border-radius:9px;background:#1c2521e8;color:#fff;font:600 15px inherit;cursor:pointer}
+@media(max-width:720px){.gal{grid-template-columns:minmax(0,1fr)}figure,figure.w{grid-column:auto}.spec{grid-template-columns:minmax(0,1fr)}.row button{padding:0 12px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<section id="view" aria-label="Model 3D interaktif"><canvas id="c" tabindex="0" aria-label="Model 3D rumah. Seret untuk pusing, anak panah untuk berjalan."></canvas>
+<h1>Rumah teres Type B dan C</h1><div id="pad" aria-hidden="true"><i></i></div>
+<div class="dock"><div id="hint"></div><div class="row" id="rooms"></div><div class="row" id="modes"></div></div>
+<div id="load"><p id="msg" role="status">Memuatkan model 3D…</p><progress id="bar" max="100" value="0"></progress></div></section>
+<main><h2>Render foto-realistik</h2><div class="gal" id="gal"></div>
+<section class="spec"><img src="img/atas.jpg" alt="Pandangan atas kedua-dua unit tanpa bumbung" loading="lazy"><div><h2>Ikut ukuran pelan</h2>
+<table><tbody id="dim"></tbody></table>
+<div class="note"><p>Yang ditentukan sendiri kerana tiada dalam pelan:</p><ul><li>Ketinggian siling 3.0 m, bentuk dan kecerunan bumbung, serta rupa fasad.</li><li>Semua kemasan, warna, kabinet, lampu dan perabot.</li><li>Kedudukan tingkap, pintu dan dinding dalaman diskalakan daripada lukisan, jadi ia anggaran, bukan ukuran pembinaan.</li></ul></div></div></section>
+<footer>Pokok hiasan: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets">Khronos glTF Sample Assets</a> (CC BY 4.0). Daun dan asfalt: <a href="https://github.com/BabylonJS/Assets">Babylon.js Assets</a> (CC BY 4.0). Rumput: <a href="https://github.com/mrdoob/three.js">three.js</a>.</footer></main>
+<dialog id="dlg"><img id="big" alt=""><button id="x">Tutup</button></dialog>
+<script>{
+const $=i=>document.getElementById(i);
+$('gal').innerHTML=[['depan','Fasad depan, waktu petang',1],['malam','Fasad depan, waktu malam',1],['living','Ruang tamu'],['dining','Ruang makan'],['dapur','Dapur dan pintu ke belakang'],['master','Bilik tidur utama'],['bilik1','Bilik 1'],['hero','Bumbung, anjung dan pagar']].map(([f,t,w])=>`<figure${w?' class="w"':''}><button data-f="${f}" aria-label="Besarkan: ${t}"><img src="img/${f}.jpg" alt="${t}" loading="lazy"></button><figcaption>${t}</figcaption></figure>`).join('');
+$('gal').onclick=e=>{const b=e.target.closest('button');if(b){$('big').src=`img/${b.dataset.f}.jpg`;$('big').alt=b.getAttribute('aria-label').slice(10);$('dlg').showModal()}};
+$('x').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('dim').innerHTML=[['Lebar setiap unit','6,100 mm'],['Panjang rumah','10,675 mm'],['Anjung kereta hingga pagar','6,100 mm'],['Halaman belakang','3,050 mm'],['Bilik tidur utama','10.79 m²'],['Bilik 1','8.95 m²'],['Utiliti','6.80 m²'],['Bilik air','2']].map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('');
+}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="viewer.js"></script></body></html>
